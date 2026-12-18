@@ -1,0 +1,11 @@
+{
+  "name": "utensil-lab",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node local.cjs"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}

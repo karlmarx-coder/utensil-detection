@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Utensil Lab</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/vendor/ort.wasm.min.js"></script>
+    <script defer src="/detector.js"></script>
+    <script defer src="/backend.js"></script>
+    <script defer src="/workbench.js"></script>
+    <script defer src="/capture.js"></script>
+  </head>
+  <body>
+    <div id="gate">
+      <main class="entry">
+        <section class="art">
+          <div class="brand"><img src="mark.svg" alt="" />Utensil Lab</div>
+          <img
+            src="place.svg"
+            class="plate"
+            alt="Illustration of a spoon, fork and knife with detection boxes"
+          />
+          <div>
+            <small class="kicker">YOLOv8 &nbsp; / &nbsp; Object detection</small>
+            <h2>Three models. One workspace.</h2>
+            <p>Detect and count spoons, forks and knives in photos or a live camera feed.</p>
+          </div>
+        </section>
+        <section class="signin">
+          <div class="brand"><img src="mark.svg" alt="" />Utensil Lab</div>
+          <h1 id="greeting">Welcome back</h1>
+          <p id="intro">Sign in to your detection workspace.</p>
+          <div class="tabs">
+            <button id="login" aria-pressed="true">Login</button
+            ><button id="register" aria-pressed="false">Register</button>
+          </div>
+          <form id="auth">
+            <label id="nameLabel" hidden
+              >Full Name<input
+                id="fullName"
+                maxlength="80"
+                autocomplete="name"
+                placeholder="Your full name"
+            /></label>
+            <label
+              >Email<input
+                required
+                type="email"
+                id="email"
+                maxlength="254"
+                autocomplete="username"
+                placeholder="you@example.com"
+            /></label>
+            <label
+              >Password<span class="pw"
+                ><input
+                  required
+                  type="password"
+                  id="password"
+                  minlength="8"
+                  maxlength="128"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                /><button type="button" id="reveal">Show</button></span
+              ></label
+            >
+            <button class="primary" id="submit" disabled>Sign In</button>
+          </form>
+          <div role="status" id="authMessage">Connecting…</div>
+          <noscript>Enable JavaScript to use Utensil Lab.</noscript>
+        </section>
+      </main>
+    </div>
+    <div id="app" hidden>
+      <header>
+        <div class="bar">
+          <a class="brand" href="#dashboard"><img src="mark.svg" alt="" />Utensil Lab</a>
+          <nav id="menu" aria-label="Main">
+            <a href="#dashboard">Dashboard</a><a href="#detector">Detector</a
+            ><a href="#history">History</a><a href="#analytics">Analytics</a
+            ><a href="#performance">Performance</a><a href="#info">Model Info</a
+            ><a href="#admin" id="manage" hidden>Admin</a>
+          </nav>
+          <div class="who"><span id="identity"></span><button id="logout">Logout</button></div>
+        </div>
+      </header>
+      <main class="content">
+        <div id="warning" role="alert" hidden></div>
+        <section id="dashboard" hidden>
+          <div class="heading">
+            <div>
+              <small class="kicker">Overview</small>
+              <h1>System dashboard</h1>
+            </div>
+            <a href="#detector" class="primary button">Open detector →</a>
+          </div>
+          <div id="stats" class="grid"></div>
+          <h2>Available detection models</h2>
+          <div id="catalog" class="grid"></div>
+          <div class="heading">
+            <h2>Recent detections</h2>
+            <a href="#history">View history →</a>
+          </div>
+          <div id="recent"></div>
+        </section>
+        <section id="detector" hidden>
+          <div class="heading"><h1>Object detection workspace</h1></div>
+          <div class="workspace">
+            <article>
+              <fieldset id="inputs">
+                <div>
+                  <label>Select model<select id="select" style="font-size: 14px"></select></label>
+                  <small id="combinedHelp" hidden
+                    >All three models check the same frame. Each saved image has one result with separate
+                    spoon, fork and knife counts.</small
+                  >
+                </div>
+                <div class="tabs modes" id="modes">
+                  <button data-mode="single" aria-pressed="true">Single Image</button
+                  ><button data-mode="batch" aria-pressed="false">Batch Upload</button
+                  ><button data-mode="camera" aria-pressed="false">Live Camera</button>
+                </div>
+                <label id="chooser"
+                  >JPG, PNG or WebP · up to 10 MiB each<input
+                    type="file"
+                    id="files"
+                    accept="image/jpeg,image/png,image/webp"
+                /></label>
+                <label
+                  >Confidence threshold <output id="percent">25%</output
+                  ><input id="slider" type="range" min="1" max="100" value="25"
+                /></label>
+                <button class="primary" id="run">Detect Objects</button>
+              </fieldset>
+              <div class="row">
+                <button id="stop" hidden>Stop camera</button
+                ><button id="snapshot" class="primary" hidden>Save frame</button>
+              </div>
+              <p id="detectMsg" role="status"></p>
+              <small
+                >Inference time adds the selected models’ run times. Images stay in your browser. Saved
+                results include filenames, counts and boxes.</small
+              >
+            </article>
+            <div>
+              <video id="video" muted autoplay playsinline hidden></video>
+              <div id="results"></div>
+            </div>
+          </div>
+        </section>
+        <section id="history" hidden>
+          <div class="heading">
+            <h1>Detection history</h1>
+            <div class="row">
+              <button id="csv">Export CSV</button><button id="pdf" class="primary">Export PDF</button>
+            </div>
+          </div>
+          <form class="filters" id="filters">
+            <label
+              >Image or record<input
+                type="search"
+                id="search"
+                placeholder="Search filename or ID" /></label
+            ><label
+              >Model<select id="filter">
+                <option value="">Any model selection</option>
+              </select></label
+            ><label
+              >Class<select id="byClass">
+                <option value="">All classes</option>
+                <option value="empty">No objects</option>
+              </select></label
+            ><label>Date<input type="date" id="day" /></label><button class="primary">Filter</button
+            ><button type="reset">Reset</button>
+          </form>
+          <p id="summary"></p>
+          <div id="historyRows"></div>
+        </section>
+        <section id="analytics" hidden>
+          <div class="heading"><h1>Detection analytics</h1></div>
+          <div class="filters">
+            <label
+              >Target class<select id="classType">
+                <option value="">All classes</option>
+              </select></label
+            ><label
+              >Time period<select id="period">
+                <option value="">All time</option>
+                <option value="1">Today</option>
+                <option value="7">Last 7 days</option>
+                <option value="30">Last 30 days</option>
+              </select></label
+            >
+          </div>
+          <p id="totals"></p>
+          <div class="pair">
+            <article>
+              <h3>Objects by class</h3>
+              <div id="bars"></div>
+            </article>
+            <article>
+              <h3>Daily object count</h3>
+              <div id="trend"></div>
+            </article>
+          </div>
+        </section>
+        <section id="performance" hidden>
+          <div class="heading"><h1>Model performance</h1></div>
+          <p>
+            Independent test evaluation · Scores range from 0 to 1. A dash means the measurement is
+            pending.
+          </p>
+          <div id="scores"></div>
+          <div id="evidence"></div>
+        </section>
+        <section id="info" hidden>
+          <div class="heading"><h1>Model information &amp; limitations</h1></div>
+          <p>
+            Each detector uses local class ID 0. All three share the same 1,544 training and 237
+            validation images. Each model has its own labels.
+          </p>
+          <div id="details" class="grid"></div>
+        </section>
+        <section id="admin" hidden>
+          <div class="heading"><h1>Administrator workspace</h1></div>
+          <h2>Registered users</h2>
+          <div id="accounts"></div>
+          <h2>Submitted detection feedback</h2>
+          <div id="feedback"></div>
+        </section>
+        <footer>
+          <span id="database"></span><button id="reload">Refresh data</button
+          ><a id="source" hidden>Source code</a>
+        </footer>
+      </main>
+    </div>
+    <dialog id="inspect">
+      <button id="close" aria-label="Close">✕</button>
+      <h2>Inspect detection</h2>
+      <div id="inspection"></div>
+      <form id="feedbackForm">
+        <label
+          >Issue<select id="issue">
+            <option>Missed object</option>
+            <option>False positive</option>
+            <option>Incorrect class</option>
+            <option>Misplaced box</option>
+            <option>Duplicate box</option>
+            <option>Other</option>
+          </select></label
+        >
+        <label
+          >Notes<textarea
+            id="note"
+            required
+            maxlength="500"
+            rows="3"
+            placeholder="Describe what you saw"
+          ></textarea></label
+        ><button class="primary" id="send">Submit feedback</button>
+      </form>
+      <p role="status" id="feedbackMsg"></p>
+      <div id="notes"></div>
+    </dialog>
+  </body>
+</html>

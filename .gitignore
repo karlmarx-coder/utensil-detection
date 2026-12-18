@@ -1,0 +1,8 @@
+.env*
+!.env.example
+node_modules/
+.vercel/
+*.pt
+*.log
+.local/
+*.sqlite*

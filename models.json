@@ -1,0 +1,29 @@
+[
+  {
+    "id": "m1",
+    "title": "Spoon",
+    "file": "/models/spoon.onnx",
+    "size": 320,
+    "labels": [
+      "spoon"
+    ]
+  },
+  {
+    "id": "m2",
+    "title": "Fork",
+    "file": "/models/fork.onnx",
+    "size": 320,
+    "labels": [
+      "fork"
+    ]
+  },
+  {
+    "id": "m3",
+    "title": "Knife",
+    "file": "/models/knife.onnx",
+    "size": 320,
+    "labels": [
+      "knife"
+    ]
+  }
+]

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 330">
+<defs>
+ <linearGradient id="steel"><stop stop-color="#789a9c"/><stop offset=".14" stop-color="#f3fbf8"/><stop offset=".45" stop-color="#c2dad9"/><stop offset=".84" stop-color="#86a6a9"/><stop offset="1" stop-color="#efffff"/></linearGradient>
+ <radialGradient id="bowl" cx=".38" cy=".55" r=".64"><stop stop-color="#45696d"/><stop offset=".52" stop-color="#91aeb1"/><stop offset=".9" stop-color="#ebf7f4"/><stop offset="1" stop-color="#91b0b3"/></radialGradient>
+ <linearGradient id="plate" x2=".9" y2="1"><stop stop-color="#426569"/><stop offset=".32" stop-color="#2d555a"/><stop offset=".95" stop-color="#102e36"/></linearGradient>
+ <filter id="shadow" x="-50%" y="-25%" width="200%" height="150%"><feDropShadow dx="4" dy="6" stdDeviation="5" flood-opacity=".4"/></filter>
+</defs>
+<circle cx="220" cy="165" r="155" fill="url(#plate)" stroke="#558583" filter="url(#shadow)"/>
+<circle cx="220" cy="165" r="125" fill="#173f44" stroke="#0a272d" stroke-width="2"/>
+<circle cx="220" cy="166" r="123" fill="url(#plate)" stroke="#507074"/>
+<g fill="url(#steel)" filter="url(#shadow)">
+<path d="M140 121c5 13 4 27 2 59l-4 74q-1 14 10 14t10-14l-4-74q-3-41 2-59Z"/>
+<path d="M148 64c-24 0-39 65 0 68 39-3 24-68 0-68Z" fill="url(#bowl)" stroke="#c4dfdd" stroke-width="2"/>
+<path d="M205 68q2-4 3 0l1 40q2 4 4 0l3-41q1-4 2 0l1 41q1 4 3 0l2-41q1-4 2 0l2 41q2 4 4 0l1-40q2-4 3 0l3 46c1 14-13 13-13 32l5 109q1 13-10 13t-10-13l5-109c0-19-14-18-14-32Z"/>
+<path d="M296 65c-14 14-19 52-19 90q0 6 12 7l-8 94q0 12 10 12t10-12l-1-190q0-4-4-1Z"/>
+<path d="M289 164h11v91q0 12-9 12t-9-12Z" fill="url(#steel)"/>
+</g>
+<g fill="none" stroke-width="1.4"><rect x="113" y="56" width="69" height="220" stroke="#84f5c8"/><rect x="194" y="56" width="54" height="220" stroke="#ffc87d"/><rect x="265" y="56" width="48" height="220" stroke="#b6b5ff"/></g>
+<g font-family="monospace" font-size="12" font-weight="bold" fill="#102e33">
+<rect x="112" y="38" width="33" height="19" fill="#84f5c8"/><text x="121" y="52">M1</text>
+<rect x="193" y="38" width="33" height="19" fill="#ffc87d"/><text x="202" y="52">M2</text>
+<rect x="264" y="38" width="33" height="19" fill="#b6b5ff"/><text x="273" y="52">M3</text></g>
+<path d="M45 64V36h28M367 36h28v28M395 266v28h-28M73 294H45v-28" fill="none" stroke="#8ac7b8" stroke-width="2"/>
+</svg>

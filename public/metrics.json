@@ -1,0 +1,68 @@
+{
+  "m1": {
+    "purpose": "Locate and count spoon instances in a photo or camera frame.",
+    "dataset": "Shared utensil dataset",
+    "limitations": "The detector only counts its target. Check glare, overlap and partial views manually.",
+    "checkpoint": "trained_models/spoon/weights/best.pt",
+    "evaluation": "20 independent test images | best.pt | P/R/F1 at confidence 0.25 and IoU 0.50 | mAP from Ultralytics val.",
+    "boxes": [
+      459,
+      132
+    ],
+    "positive": [
+      451,
+      129
+    ],
+    "test_images": 20,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "map50": 0.0,
+    "map50_95": 0.0,
+    "matrix": "/evaluation/evaluation_20261218_164030_ukimy2md/spoon.png"
+  },
+  "m2": {
+    "purpose": "Locate and count fork instances in a photo or camera frame.",
+    "dataset": "Shared utensil dataset",
+    "limitations": "The detector only counts its target. Check glare, overlap and partial views manually.",
+    "checkpoint": "trained_models/fork/weights/best.pt",
+    "evaluation": "20 independent test images | best.pt | P/R/F1 at confidence 0.25 and IoU 0.50 | mAP from Ultralytics val.",
+    "boxes": [
+      833,
+      12
+    ],
+    "positive": [
+      734,
+      11
+    ],
+    "test_images": 20,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "map50": 0.0,
+    "map50_95": 0.0,
+    "matrix": "/evaluation/evaluation_20261218_164030_ukimy2md/fork.png"
+  },
+  "m3": {
+    "purpose": "Locate and count knife instances in a photo or camera frame.",
+    "dataset": "Shared utensil dataset",
+    "limitations": "The detector only counts its target. Check glare, overlap and partial views manually.",
+    "checkpoint": "trained_models/knife/weights/best.pt",
+    "evaluation": "20 independent test images | best.pt | P/R/F1 at confidence 0.25 and IoU 0.50 | mAP from Ultralytics val.",
+    "boxes": [
+      757,
+      190
+    ],
+    "positive": [
+      358,
+      96
+    ],
+    "test_images": 20,
+    "precision": 0.4444444444444444,
+    "recall": 1.0,
+    "f1": 0.6153846153846154,
+    "map50": 0.9284653465346534,
+    "map50_95": 0.42282178217821775,
+    "matrix": "/evaluation/evaluation_20261218_164030_ukimy2md/knife.png"
+  }
+}
